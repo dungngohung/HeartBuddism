@@ -115,14 +115,14 @@
       });
 
       var labelTextStr = link.labelVi || link.labelEn || "";
-      var labelWidth = Math.max(84, labelTextStr.length * 6.5 + 22);
+      var labelWidth = Math.max(88, labelTextStr.length * 7 + 26);
 
       var labelBg = createSvgEl("rect", {
         "class": "graph-link-label-bg",
         width: labelWidth,
-        height: 22,
+        height: 26,
         x: -labelWidth / 2,
-        y: -11
+        y: -13
       });
 
       var labelText = createSvgEl("text", {

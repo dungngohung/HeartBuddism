@@ -3,8 +3,8 @@
    ========================================================================== */
 
 :root {
-  --font-serif: 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-sans);
 
   /* Warm Zen Paper (Light) */
   --bg-page: #FAF6F0;
@@ -147,12 +147,12 @@ button {
 
 .brand-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-family: var(--font-heading);
+  font-size: 1.16rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--text-primary);
-  line-height: 1.25;
+  line-height: 1.35;
 }
 
 .brand-subtitle {
@@ -394,8 +394,8 @@ button {
   fill: var(--bg-page);
   stroke: var(--border-subtle);
   stroke-width: 1;
-  rx: 10;
-  ry: 10;
+  rx: 13;
+  ry: 13;
 }
 
 .graph-link-group.is-highlighted .graph-link-label-bg {
@@ -405,7 +405,8 @@ button {
 
 .graph-link-label-text {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 11.5px;
+  letter-spacing: 0;
   fill: var(--text-secondary);
   text-anchor: middle;
   dominant-baseline: central;
@@ -467,7 +468,7 @@ button {
 }
 
 .node-title-vi {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 700;
   fill: var(--text-primary);
@@ -665,9 +666,10 @@ button {
 
 .drawer-title-vi {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.35;
   color: var(--text-primary);
 }
 
@@ -713,8 +715,9 @@ button {
 
 .essence-text {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.02rem;
+  line-height: 1.6;
   color: var(--text-primary);
 }
 
@@ -733,7 +736,7 @@ button {
 
 .section-title {
   margin: 0 0 10px;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.08rem;
   color: var(--text-primary);
 }
@@ -860,7 +863,7 @@ button {
 }
 
 .related-target {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.96rem;
 }
@@ -918,7 +921,7 @@ button {
 
 .seed-invitation-title {
   margin: 0 0 8px;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.02rem;
   color: var(--accent-primary);
 }
@@ -1019,7 +1022,7 @@ button {
 
 .concept-card h3 {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.25rem;
   color: var(--text-primary);
 }
@@ -1160,7 +1163,7 @@ button {
 }
 
 .fc-main-text {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 1.55rem;
   font-weight: 700;
   text-align: center;
