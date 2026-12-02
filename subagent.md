@@ -1,0 +1,124 @@
+# Hướng dẫn Subagent — Khu vườn Tri thức Tương tức (*Trái Tim Của Bụt*)
+
+Tài liệu chuẩn dành cho mọi AI / Subagent (Claude, Codex/ChatGPT, Cursor, Gemini, Antigravity) khi chuyển hóa một khái niệm người dùng đọc được từ sách thành dữ liệu hiển thị trên ứng dụng web.
+
+---
+
+## 1. Mục đích & Nguyên tắc bất biến
+
+1. **Độc nguồn sách gốc**: Mọi nội dung, ẩn dụ, thuật ngữ và câu trích dẫn tiếng Anh (`quote`) phải trích xuất trực tiếp từ `book/The_Heart_of_Buddism_Teaching.pdf` (*The Heart of the Buddha's Teaching* — Thích Nhất Hạnh, bản Rider/Random House, 538 trang). Không bịa đặt, không pha nguồn ngoài.
+2. **Kiến trúc tĩnh `0` cài đặt (`file://` an toàn)**:
+   - Chỉ sửa dữ liệu tại `data/concepts.js` (biến toàn cục `window.KNOWLEDGE_DATA`).
+   - Tuyệt đối không thêm `package.json`, `npm`, CDN ngoài, `<script type="module">` hay `fetch()`.
+3. **Bảo mật bản quyền**: Thư mục `book/` và các tệp `.pdf` đã nằm trong `.gitignore`. **Tuyệt đối không** `git add` hoặc commit `book/` lên Git.
+
+---
+
+## 2. Bản đồ tệp hệ thống
+
+| Đường dẫn | Vai trò |
+| :--- | :--- |
+| `book/book-index.json` | Mục lục & chỉ mục khái niệm (`parts`, `chapters`, `subjectIndex`) ánh xạ `1:1` sang số trang PDF (`1..538`). |
+| `book/The_Heart_of_Buddism_Teaching.pdf` | Sách gốc tiếng Anh (538 trang). Chỉ đọc đúng khoảng trang hẹp đã tra từ `book-index.json`. |
+| `data/concepts.js` | Kho dữ liệu duy nhất nạp vào web qua `window.KNOWLEDGE_DATA` (`meta`, `categories`, `nodes`, `links`). |
+| `index.html` | Khung HTML5 thuần, nạp classic scripts theo thứ tự: `data/concepts.js` → `js/graph.js` → `js/app.js`. |
+| `js/graph.js` | Bộ vẽ sơ đồ SVG (`KnowledgeGraph`): kéo thả hạt, pan/zoom, đường cong Bezier có nhãn, `focusNode()`. |
+| `js/app.js` | Tìm kiếm không dấu/có dấu, lọc chủ đề, Ngăn đọc chi tiết, Góc học Tiếng Anh, Flashcard, `localStorage`. |
+
+---
+
+## 3. Quy trình 4 bước chuyển hóa 1 khái niệm
+
+### Bước 1: Tra vị trí sách tiết kiệm token
+1. Mở `book/book-index.json`, tìm từ khóa trong `subjectIndex` (đọc `chapters` và `pdfRanges[].startLine..endLine`) hoặc tra `chapters[].keyConceptsEn`.
+2. Nếu từ khóa mới chưa có trong `subjectIndex`, tra phần **Index & Back Matter** ở cuối sách (`partNumber: 5`, trang `452..538`) để lấy số trang, rồi đối chiếu lại chương tương ứng.
+3. Chỉ đọc đúng khoảng trang PDF hẹp đó (thường 2–15 trang). **Không** quét toàn bộ 538 trang PDF.
+
+### Bước 2: Chắt lọc nội dung chuẩn Sư Ông
+1. **Song ngữ & Thuật ngữ gốc**: Chốt `titleVi`, `titleEn`, `sanskritPali`, `chapterRef`.
+2. **`essenceVi`**: 1–2 câu cốt lõi, súc tích, dễ nhớ.
+3. **`explanationVi`**: Mảng các đoạn văn tiếng Việt trong sáng, ấm áp, giữ đúng mạch và **các hình ảnh ẩn dụ đặc sắc** của Sư Ông trong đoạn sách vừa đọc (hỗ trợ `**in đậm**` và `*in nghiêng*`).
+4. **`englishCorner`**: Chọn 4–6 từ khóa hoặc cụm diễn đạt tiếng Anh đắt giá kèm `meaningVi` và `quote` (trích nguyên văn câu trong PDF).
+5. **Tương tức (`links`)**: Xác định khái niệm mới nối với những hạt nào đã có trong `data/concepts.js` (nêu rõ `labelVi`, `labelEn`, `reasonVi`).
+
+### Bước 3: Cập nhật `data/concepts.js`
+1. **Nâng cấp hạt giống chờ (`seed` → `learned`)**: Nếu khái niệm đã tồn tại với `status: "seed"`, **bắt buộc giữ nguyên `id`** (và tọa độ `x`, `y` nếu hợp lý), chỉ đổi `status` thành `"learned"` và điền đầy đủ nội dung để bảo toàn toàn bộ `links` hiện có.
+2. **Gieo hạt mới**: Nếu là khái niệm hoàn toàn mới, thêm node `learned` với `id` dạng `kebab-case` và tọa độ `x`, `y` cân đối (tránh đè lên node khác, mỗi thẻ rộng `176×76`). Có thể gieo thêm 1–3 node `status: "seed"` cho các khái niệm liên quan chưa đọc tới.
+3. **Danh sách `category` hợp lệ hiện có**:
+   - `"nhap-mon-nhan-thuc"` (*Nhận thức & Thực tại*)
+   - `"giao-phap-cot-loi"` (*Giáo pháp Cốt lõi*)
+   - `"tam-giai-thoat"` (*Tam Giải Thoát Môn*)
+
+#### Schema chuẩn xác của `data/concepts.js`
+```js
+// Node đã đọc (status: "learned")
+{
+  id: "ten-khai-niem",
+  status: "learned",
+  titleVi: "Tên tiếng Việt",
+  titleEn: "English Title",
+  sanskritPali: "Sanskrit / Pali",
+  category: "giao-phap-cot-loi",
+  chapterRef: "Chapter X: Title (pp. 10–15)",
+  addedDate: "YYYY-MM-DD",
+  x: 0,
+  y: 0,
+  essenceVi: "1-2 câu cốt lõi dễ nhớ.",
+  explanationVi: [
+    "Đoạn 1 có thể dùng **in đậm** và *in nghiêng*.",
+    "Đoạn 2 gắn liền hình ảnh ẩn dụ của Sư Ông."
+  ],
+  englishCorner: [
+    {
+      term: "Key English term",
+      meaningVi: "Nghĩa tiếng Việt ngắn gọn",
+      quote: "Exact verbatim sentence from the book."
+    }
+  ],
+  personalNote: "Câu hỏi gợi ý chiêm nghiệm ban đầu."
+}
+
+// Node hạt giống chờ (status: "seed")
+{
+  id: "hat-giong-moi",
+  status: "seed",
+  titleVi: "Tên hạt giống",
+  titleEn: "Seed Title",
+  sanskritPali: "Sanskrit / Pali",
+  category: "nhap-mon-nhan-thuc",
+  chapterRef: "Chapter Y (pp. 20–25)",
+  addedDate: "YYYY-MM-DD",
+  x: 180,
+  y: 160,
+  seedTeaserVi: "1-2 câu khơi gợi vì sao nên đọc tiếp khái niệm này.",
+  essenceVi: "Tóm tắt ngắn.",
+  explanationVi: [],
+  englishCorner: [],
+  personalNote: ""
+}
+
+// Liên kết tương tức (trong mảng links)
+{
+  id: "link-nguon-dich",
+  source: "id-node-nguon",
+  target: "id-node-dich",
+  labelVi: "động từ nối tiếng Việt",
+  labelEn: "english link label",
+  reasonVi: "Giải thích ngắn gọn vì sao hai khái niệm này tương tức."
+}
+```
+
+### Bước 4: Kiểm tra toàn vẹn & Git Commit
+Chạy lệnh kiểm tra cú pháp, tính duy nhất của `id`, và tính toàn vẹn của mọi `links` trước khi commit:
+
+```powershell
+node --check data/concepts.js
+node -e "const fs=require('fs'),vm=require('vm');const ctx={window:{}};vm.runInNewContext(fs.readFileSync('data/concepts.js','utf8'),ctx);const d=ctx.window.KNOWLEDGE_DATA;const ids=new Set(d.nodes.map(n=>n.id));if(ids.size!==d.nodes.length)throw new Error('Duplicate node id');for(const l of d.links){if(!ids.has(l.source)||!ids.has(l.target))throw new Error('Broken link: '+l.id);}console.log('OK:',d.nodes.length,'nodes,',d.links.length,'links');"
+git status
+```
+
+Đảm bảo `git status` không có `book/` hay `*.pdf`, sau đó commit lên nhánh `main`:
+```powershell
+git add data/concepts.js
+git commit -m "feat: add <concept-slug> to knowledge map"
+```
