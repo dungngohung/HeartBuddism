@@ -1,0 +1,10 @@
+# Private book files & local search index (never push to GitHub / Cloudflare Pages)
+book/
+*.pdf
+*.epub
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

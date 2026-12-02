@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khu vườn Tri thức Tương tức — Trái Tim Của Bụt</title>
+  <meta name="description" content="Bản đồ tri thức tương tức và góc học tiếng Anh từ tác phẩm Trái Tim Của Bụt (The Heart of the Buddha's Teaching) của Thiền sư Thích Nhất Hạnh." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-light">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🪷</div>
+        <div class="brand-text">
+          <h1 class="brand-title">Khu vườn Tri thức Tương tức</h1>
+          <p class="brand-subtitle">Trái Tim Của Bụt · <em>The Heart of the Buddha's Teaching</em></p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Search -->
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Tìm khái niệm, từ tiếng Anh (vd: nhi de, healing)..."
+            aria-label="Tìm kiếm khái niệm"
+            autocomplete="off"
+          />
+          <button id="search-clear" class="search-clear hidden" type="button" aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+
+        <!-- View Switcher -->
+        <nav class="view-switcher" aria-label="Chế độ hiển thị">
+          <button id="btn-view-graph" class="view-btn active" type="button" data-view="graph">
+            Bản đồ Tương tức
+          </button>
+          <button id="btn-view-study" class="view-btn" type="button" data-view="study">
+            Thẻ &amp; Ôn Tiếng Anh
+          </button>
+        </nav>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="icon-btn" type="button" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Category Filter & Stats Bar -->
+    <div class="filter-bar">
+      <div id="category-filters" class="category-filters" role="group" aria-label="Lọc theo chủ đề">
+        <!-- Populated dynamically by app.js -->
+      </div>
+      <div id="garden-stats" class="garden-stats" aria-live="polite">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-stage">
+      <!-- Graph View -->
+      <section id="graph-view" class="view-panel active" aria-label="Bản đồ Tương tức">
+        <div class="graph-container" id="graph-container">
+          <svg id="graph-svg" class="graph-svg" role="img" aria-label="Sơ đồ mạng lưới các khái niệm Phật học">
+            <defs>
+              <filter id="node-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2c241b" flood-opacity="0.10" />
+              </filter>
+              <filter id="node-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#8C5A3C" flood-opacity="0.32" />
+              </filter>
+            </defs>
+            <g id="graph-viewport">
+              <g id="graph-links"></g>
+              <g id="graph-nodes"></g>
+            </g>
+          </svg>
+
+          <!-- Graph Legend -->
+          <div class="graph-legend">
+            <div class="legend-item">
+              <span class="legend-dot legend-learned"></span>
+              <span>Hạt đã đọc</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-seed"></span>
+              <span>Hạt giống chờ</span>
+            </div>
+          </div>
+
+          <!-- Graph Controls -->
+          <div class="graph-controls" aria-label="Điều khiển sơ đồ">
+            <button id="zoom-in" class="ctrl-btn" type="button" title="Phóng to" aria-label="Phóng to">+</button>
+            <button id="zoom-out" class="ctrl-btn" type="button" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+            <button id="zoom-reset" class="ctrl-btn ctrl-btn-text" type="button" title="Căn giữa sơ đồ">Căn giữa</button>
+          </div>
+
+          <!-- Subtle Usage Hint -->
+          <div class="graph-hint">
+            Kéo hạt để sắp xếp · Kéo nền để di chuyển · Cuộn để thu phóng · Bấm vào hạt để đọc
+          </div>
+        </div>
+      </section>
+
+      <!-- Study View: Concept Cards & English Flashcards -->
+      <section id="study-view" class="view-panel" aria-label="Thẻ và Ôn tập Tiếng Anh">
+        <div class="study-inner">
+          <div class="study-tabs" role="tablist">
+            <button id="tab-concept-cards" class="study-tab active" type="button" role="tab" aria-selected="true">
+              Thẻ Khái niệm
+            </button>
+            <button id="tab-flashcards" class="study-tab" type="button" role="tab" aria-selected="false">
+              Flashcard Từ vựng Tiếng Anh
+            </button>
+          </div>
+
+          <!-- Sub-tab 1: Concept Cards -->
+          <div id="panel-concept-cards" class="study-subpanel active">
+            <div id="concept-cards-grid" class="concept-cards-grid">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: English Flashcards -->
+          <div id="panel-flashcards" class="study-subpanel">
+            <div class="flashcard-toolbar">
+              <div class="fc-direction-group" role="group" aria-label="Chiều ôn tập">
+                <button id="fc-dir-en-vi" class="fc-dir-btn active" type="button">Anh → Việt</button>
+                <button id="fc-dir-vi-en" class="fc-dir-btn" type="button">Việt → Anh</button>
+              </div>
+              <div class="fc-actions-group">
+                <span id="fc-counter" class="fc-counter">1 / 1</span>
+                <button id="fc-shuffle" class="secondary-btn" type="button">Trộn thẻ</button>
+              </div>
+            </div>
+
+            <div class="flashcard-stage">
+              <div id="flashcard-card" class="flashcard" tabindex="0" role="button" aria-label="Bấm để lật thẻ">
+                <div class="flashcard-inner">
+                  <div class="flashcard-face flashcard-front">
+                    <div class="fc-meta-row">
+                      <span id="fc-front-badge" class="fc-source-badge">Nhị đế</span>
+                      <span id="fc-front-hint" class="fc-tap-hint">Bấm hoặc nhấn Space để lật</span>
+                    </div>
+                    <div id="fc-front-main" class="fc-main-text"></div>
+                  </div>
+                  <div class="flashcard-face flashcard-back">
+                    <div class="fc-meta-row">
+                      <span id="fc-back-badge" class="fc-source-badge">Nghĩa &amp; Trích dẫn</span>
+                      <span class="fc-tap-hint">Bấm để quay lại</span>
+                    </div>
+                    <div id="fc-back-main" class="fc-back-meaning"></div>
+                    <blockquote id="fc-back-quote" class="fc-quote"></blockquote>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-nav">
+              <button id="fc-prev" class="secondary-btn" type="button">← Thẻ trước</button>
+              <button id="fc-flip" class="primary-btn" type="button">Lật thẻ</button>
+              <button id="fc-next" class="secondary-btn" type="button">Thẻ tiếp →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Concept Detail Drawer (Slide-over on Desktop, Bottom-sheet on Mobile) -->
+      <aside id="concept-drawer" class="concept-drawer" aria-hidden="true" aria-label="Chi tiết khái niệm">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <div class="drawer-header">
+          <div class="drawer-badges" id="drawer-badges"></div>
+          <button id="drawer-close" class="icon-btn" type="button" aria-label="Đóng ngăn đọc">✕</button>
+        </div>
+        <div id="drawer-body" class="drawer-body">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Classic scripts only (no type="module") for 100% file:// compatibility -->
+  <script src="data/concepts.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
