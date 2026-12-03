@@ -7,7 +7,7 @@ window.KNOWLEDGE_DATA = {
     bookTitleVi: "Trái Tim Của Bụt",
     bookTitleEn: "The Heart of the Buddha's Teaching",
     author: "Thích Nhất Hạnh",
-    lastUpdated: "2026-12-02"
+    lastUpdated: "2026-12-03"
   },
   categories: [
     {
@@ -150,6 +150,85 @@ window.KNOWLEDGE_DATA = {
         "Khi đọc một câu kinh hay nghe một lời khuyên, mình có đang hỏi: 'Lời này đang nhắm vào căn bệnh nào của tâm thức (Healing)?' thay vì bắt bẻ câu chữ đúng sai?"
     },
     {
+      id: "four-reliances",
+      status: "learned",
+      titleVi: "Bốn điều y cứ (Tứ y)",
+      titleEn: "The Four Reliances",
+      sanskritPali: "Jñāna / Vijñāna",
+      category: "nhap-mon-nhan-thuc",
+      chapterRef: "Chapter 18: The Three Dharma Seals (pp. 242–246)",
+      addedDate: "2026-12-03",
+      x: 0,
+      y: -170,
+      essenceVi:
+        "Bốn phép nương tựa giúp người học đạo tiếp cận kinh điển mà không chấp vào hình tướng: y pháp bất y nhân, y liễu nghĩa bất y bất liễu nghĩa (dung hòa cả Chân đế lẫn Tục đế), y nghĩa bất y ngữ, và y trí bất y thức.",
+      explanationVi: [
+        "Trong Chương 18, sau Nhị khế và Tứ tất đàn, Sư Ông giới thiệu **Bốn điều y cứ** (*The Four Reliances* — Tứ y) do các bậc tôn sư đời sau đúc kết để giúp người học không lạc lối khi đọc tụng và nghiên cứu kinh điển.",
+        "1. **Y pháp bất y nhân (*Rely on the teaching and not the person*)**: Ta có thể học được điều hay ngay cả từ một vị thầy chưa thực hành trọn vẹn mọi điều mình giảng. Sư Ông kể lại chuyện **cô Liên** dạy lớp Năm thường mang giày cao gót nhưng vẫn viết lên bảng khuyên học trò đừng mang giày cao gót kẻo trật chân, hay vị thầy hút thuốc lá nặng vẫn giảng về tác hại của thuốc lá (*\"Do as I say, not as I do\"*). Học viện Phật học cũng từng dạy: nếu có **viên ngọc quý nằm trong thùng rác** (*a precious jewel is in a garbage can*), ta vẫn phải chịu khó lấm tay để nhặt lấy, như chư Tăng xưa đã kiên nhẫn thỉnh vị tỳ-kheo kiêu mạn thuộc lòng toàn bộ kinh điển tụng lại để chép thành văn bản. Tuy vậy, Sư Ông vẫn nhấn mạnh mối liên hệ thầy trò đẹp nhất là khi vị thầy giảng dạy bằng chính đời sống thực tập của mình.",
+        "2. **Y kinh liễu nghĩa, bất y kinh bất liễu nghĩa (*Rely on absolute truth vs. relative truth*)**: Nguyên tắc này khuyên nương vào các kinh nói về Chân đế hơn là Tục đế. Tuy nhiên, Sư Ông bày tỏ sự băn khoăn (*\"I feel uneasy about this standard also\"*): nếu tách rời hai mặt, ta sẽ không thấy Chân đế và Tục đế liên hệ với nhau ra sao. Thật ra, những bản kinh giảng về **Chân lý tuyệt đối** (như *Kinh Hoa Nghiêm*, *Kinh Pháp Hoa*) lại được hiểu sâu sắc hơn dưới ánh sáng của những bản kinh giảng về **Chân lý tương đối** thiết thực (như *Năm Giới* — *Five Mindfulness Trainings*). Ta cần biết đi từ những bản kinh gần gũi, thực tiễn (*down-to-earth sutras*) đến những bản kinh thâm sâu hơn.",
+        "3. **Y nghĩa bất y ngữ (*Rely on the meaning and not on the words*)**: Khi nắm được cái nhìn tổng thể về cách Bụt giảng dạy, hiểu rõ bối cảnh và hoàn cảnh của từng thời pháp, ta sẽ không suy diễn sai lệch hay trích dẫn lời Bụt ra khỏi ngữ cảnh. Nhờ đó, khi phát hiện chỗ sai sót do truyền thừa thiếu chính xác qua nhiều thế kỷ, ta có thể tự mình hiệu đính lại cho đúng tinh thần giáo pháp.",
+        "4. **Y trí bất y thức (*Rely on insight jñana rather than discrimination vijñana*)**: Nương vào tuệ giác nhìn sâu (*jñana* — trí tuệ vô phân biệt) thay vì chỉ dựa vào tâm thức phân biệt, chia chẻ (*vijñana*). Dẫu vậy, Sư Ông nhắc nhở rằng khả năng phân biệt (*discriminative wisdom*) vẫn rất cần thiết khi đọc kinh để nhận ra Bụt đang nói theo chuẩn mực nào trong **Tứ tất đàn**. Do đó, người thực tập cần biết nương tựa vào cả trí tuệ phân biệt lẫn trí tuệ vô phân biệt."
+      ],
+      englishCorner: [
+        {
+          term: "The Four Reliances",
+          meaningVi: "Bốn điều y cứ (Tứ y) — bốn nguyên tắc nương tựa khi học tập giáo pháp",
+          quote:
+            "A third list to help us study the Dharma is called the Four Reliances. It was formulated by later teachers, not by the Buddha."
+        },
+        {
+          term: "Rely on the teaching and not the person",
+          meaningVi: "Y pháp bất y nhân — nương vào giáo pháp chân chánh chứ không câu nệ người nói",
+          quote:
+            "The First Reliance is that we should rely on the teaching and not the person. It means we can learn even from a teacher who does not practice everything he teaches."
+        },
+        {
+          term: "From down-to-earth sutras to less down-to-earth sutras",
+          meaningVi: "Đi từ kinh điển thực tiễn gần gũi đến kinh điển thâm sâu (Tục đế soi sáng Chân đế)",
+          quote:
+            "In fact, sutras that teach absolute truth can be better understood in the light of sutras that teach relative truth."
+        },
+        {
+          term: "Rely on the meaning and not on the words",
+          meaningVi: "Y nghĩa bất y ngữ — nắm bắt ý nghĩa và bối cảnh thay vì chấp cứng câu chữ",
+          quote:
+            "The Third Reliance is that we should rely on the meaning and not on the words. When we have an overall view of the way the Buddha teaches and understand the context and circumstances of a particular teaching, we will not extrapolate inappropriately or use the Buddha's words out of context."
+        },
+        {
+          term: "Insight (jñana) vs. discrimination (vijñana)",
+          meaningVi: "Y trí bất y thức — nương vào tuệ giác nhìn sâu hơn là thức phân biệt nhị nguyên",
+          quote:
+            "The Fourth Reliance is that we should rely on the insight of looking deeply (jñana) rather than on differentiation and discrimination (vijñana)."
+        },
+        {
+          term: "Discriminative and nondiscriminative wisdom",
+          meaningVi: "Trí tuệ phân biệt và vô phân biệt — cả hai đều hữu ích khi đọc kinh theo Tứ tất đàn",
+          quote:
+            "We can rely on discriminative as well as nondiscriminative wisdom."
+        }
+      ],
+      personalNote:
+        "Khi đọc một lời dạy hay nghe một góp ý hôm nay, mình có đang vướng vào thái độ ưa/ghét người nói (nhân), câu chữ bề mặt (ngữ), hay biết dừng lại nhìn sâu vào ý nghĩa chữa lành (nghĩa & trí)?"
+    },
+    {
+      id: "three-dharma-seals",
+      status: "seed",
+      titleVi: "Tam Pháp Ấn",
+      titleEn: "The Three Dharma Seals",
+      sanskritPali: "Dharma mudrā (Anitya, Anātman, Nirvāṇa)",
+      category: "giao-phap-cot-loi",
+      chapterRef: "Chapter 18: The Three Dharma Seals (pp. 221–246)",
+      addedDate: "2026-12-03",
+      x: 300,
+      y: -165,
+      seedTeaserVi:
+        "Ba dấu ấn bất khả xâm phạm (Vô thường, Vô ngã, Niết-bàn) xác chứng một giáo pháp có thật sự là lời Bụt dạy hay không.",
+      essenceVi: "Vô thường, Vô ngã và Niết-bàn — ba dấu ấn nhận diện giáo pháp chân chính của Bụt.",
+      explanationVi: [],
+      englishCorner: [],
+      personalNote: ""
+    },
+    {
       id: "emptiness",
       status: "seed",
       titleVi: "Tánh Không",
@@ -249,6 +328,42 @@ window.KNOWLEDGE_DATA = {
       labelEn: "two sides of",
       reasonVi:
         "Tánh Không (trống rỗng cái tôi riêng biệt) và Tương tức (chứa đựng tất cả những yếu tố khác) là hai mặt không thể tách rời của cùng một thực tại."
+    },
+    {
+      id: "link-four-reliances-two-truths",
+      source: "four-reliances",
+      target: "two-truths",
+      labelVi: "kết nối Tục đế & Chân đế trong",
+      labelEn: "bridges relative & absolute in",
+      reasonVi:
+        "Trong điều y cứ thứ hai, Sư Ông nhấn mạnh kinh giảng Chân đế (liễu nghĩa) được hiểu sâu sắc hơn dưới ánh sáng của kinh giảng Tục đế (như Năm Giới), không nên tách rời Nhị đế."
+    },
+    {
+      id: "link-four-reliances-four-standards",
+      source: "four-reliances",
+      target: "four-standards-of-truth",
+      labelVi: "nhận diện chuẩn mực qua",
+      labelEn: "discerns context via",
+      reasonVi:
+        "Trong điều y cứ thứ tư, Sư Ông chỉ rõ ta vẫn cần trí tuệ phân biệt (vijñana) khi đọc kinh để nhận biết Bụt đang nói theo chuẩn mực nào trong Tứ tất đàn."
+    },
+    {
+      id: "link-three-dharma-seals-four-reliances",
+      source: "three-dharma-seals",
+      target: "four-reliances",
+      labelVi: "mở rộng phép khảo chứng sang",
+      labelEn: "extends study guides to",
+      reasonVi:
+        "Cùng nằm trong Chương 18, sau khi trình bày Tam Pháp Ấn là dấu ấn cốt lõi của Chánh pháp, Sư Ông giới thiệu Nhị khế, Tứ tất đàn và Bốn điều y cứ như bộ la bàn khảo chứng kinh điển."
+    },
+    {
+      id: "link-three-dharma-seals-four-standards",
+      source: "three-dharma-seals",
+      target: "four-standards-of-truth",
+      labelVi: "làm gốc cho",
+      labelEn: "grounds the standards of",
+      reasonVi:
+        "Tam Pháp Ấn (Vô thường, Vô ngã, Niết-bàn) là bản chất tối hậu để người học áp dụng Tứ tất đàn mà không rơi vào giáo điều."
     }
   ]
 };
