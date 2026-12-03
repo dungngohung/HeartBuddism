@@ -6,11 +6,11 @@ Tài liệu chuẩn dành cho mọi AI / Subagent (Claude, Codex/ChatGPT, Cursor
 
 ## 1. Mục đích & Nguyên tắc bất biến
 
-1. **Độc nguồn sách gốc**: Mọi nội dung, ẩn dụ, thuật ngữ và câu trích dẫn tiếng Anh (`quote`) phải trích xuất trực tiếp từ `book/The_Heart_of_Buddism_Teaching.pdf` (*The Heart of the Buddha's Teaching* — Thích Nhất Hạnh, bản Rider/Random House, 538 trang). Không bịa đặt, không pha nguồn ngoài.
+1. **Độc nguồn sách gốc**: Mọi nội dung, ẩn dụ, thuật ngữ và câu trích dẫn tiếng Anh (`quote`) phải trích xuất trực tiếp từ kho văn bản thuần UTF-8 `book/chapters/*.txt` (tách nguyên văn 538/538 trang từ *The Heart of the Buddha's Teaching* — Thích Nhất Hạnh, bản Rider/Random House, kèm mốc `=== [PAGE N] ===`). File `.pdf` gốc đã được gỡ bỏ để tránh phình token đa phương thức; **không** bịa đặt, không pha nguồn ngoài.
 2. **Kiến trúc tĩnh `0` cài đặt (`file://` an toàn)**:
    - Chỉ sửa dữ liệu tại `data/concepts.js` (biến toàn cục `window.KNOWLEDGE_DATA`).
    - Tuyệt đối không thêm `package.json`, `npm`, CDN ngoài, `<script type="module">` hay `fetch()`.
-3. **Bảo mật bản quyền**: Thư mục `book/` và các tệp `.pdf` đã nằm trong `.gitignore`. **Tuyệt đối không** `git add` hoặc commit `book/` lên Git.
+3. **Bảo mật bản quyền**: Toàn bộ thư mục `book/` (gồm `book-index.json`, `chapters/*.txt`) đã nằm trong `.gitignore`. **Tuyệt đối không** `git add` hoặc commit `book/` lên Git.
 
 ---
 
@@ -18,8 +18,8 @@ Tài liệu chuẩn dành cho mọi AI / Subagent (Claude, Codex/ChatGPT, Cursor
 
 | Đường dẫn | Vai trò |
 | :--- | :--- |
-| `book/book-index.json` | Mục lục & chỉ mục khái niệm (`parts`, `chapters`, `subjectIndex`) ánh xạ `1:1` sang số trang PDF (`1..538`). |
-| `book/The_Heart_of_Buddism_Teaching.pdf` | Sách gốc tiếng Anh (538 trang). Chỉ đọc đúng khoảng trang hẹp đã tra từ `book-index.json`. |
+| `book/book-index.json` | Mục lục & chỉ mục khái niệm (`parts`, `chapters[].pageLines`, `subjectIndex[].textRanges`) ánh xạ chính xác từng trang `1..538` sang `StartLine..EndLine` của từng file `.txt`. |
+| `book/chapters/*.txt` | Kho văn bản gốc 35 file theo chương (`00-front-matter.txt` → `33-back-matter.txt`), giữ nguyên dấu mốc `=== [PAGE N] ===`. Nguồn chuẩn duy nhất để đọc sách. |
 | `data/concepts.js` | Kho dữ liệu duy nhất nạp vào web qua `window.KNOWLEDGE_DATA` (`meta`, `categories`, `nodes`, `links`). |
 | `index.html` | Khung HTML5 thuần, nạp classic scripts theo thứ tự: `data/concepts.js` → `js/graph.js` → `js/app.js`. |
 | `js/graph.js` | Bộ vẽ sơ đồ SVG (`KnowledgeGraph`): kéo thả hạt, pan/zoom, đường cong Bezier có nhãn, `focusNode()`. |
@@ -30,15 +30,15 @@ Tài liệu chuẩn dành cho mọi AI / Subagent (Claude, Codex/ChatGPT, Cursor
 ## 3. Quy trình 4 bước chuyển hóa 1 khái niệm
 
 ### Bước 1: Tra vị trí sách tiết kiệm token
-1. Mở `book/book-index.json`, tìm từ khóa trong `subjectIndex` (đọc `chapters` và `pdfRanges[].startLine..endLine`) hoặc tra `chapters[].keyConceptsEn`.
-2. Nếu từ khóa mới chưa có trong `subjectIndex`, tra phần **Index & Back Matter** ở cuối sách (`partNumber: 5`, trang `452..538`) để lấy số trang, rồi đối chiếu lại chương tương ứng.
-3. Chỉ đọc đúng khoảng trang PDF hẹp đó (thường 2–15 trang). **Không** quét toàn bộ 538 trang PDF.
+1. Mở `book/book-index.json`, tìm từ khóa trong `subjectIndex` (đọc `textRanges[].textFile`, `startLine..endLine`) hoặc tra `chapters[].keyConceptsEn` và `chapters[].pageLines`.
+2. Nếu từ khóa hiếm chưa có trong `subjectIndex`, tìm trong file `book/chapters/32-index.txt` để xác định khái niệm liên quan, rồi đối chiếu lại chương tương ứng trong `book/book-index.json`.
+3. Dùng `read_file` đọc đúng `StartLine..EndLine` (thường ~80–250 dòng) trên file `book/chapters/<file>.txt` tương ứng. **Không** đọc toàn bộ nhiều chương cùng lúc.
 
 ### Bước 2: Chắt lọc nội dung chuẩn Sư Ông
-1. **Song ngữ & Thuật ngữ gốc**: Chốt `titleVi`, `titleEn`, `sanskritPali`, `chapterRef`.
+1. **Song ngữ & Thuật ngữ gốc**: Chốt `titleVi`, `titleEn`, `sanskritPali`, `chapterRef` (dựa theo `=== [PAGE N] ===` trong `.txt`).
 2. **`essenceVi`**: 1–2 câu cốt lõi, súc tích, dễ nhớ.
 3. **`explanationVi`**: Mảng các đoạn văn tiếng Việt trong sáng, ấm áp, giữ đúng mạch và **các hình ảnh ẩn dụ đặc sắc** của Sư Ông trong đoạn sách vừa đọc (hỗ trợ `**in đậm**` và `*in nghiêng*`).
-4. **`englishCorner`**: Chọn 4–6 từ khóa hoặc cụm diễn đạt tiếng Anh đắt giá kèm `meaningVi` và `quote` (trích nguyên văn câu trong PDF).
+4. **`englishCorner`**: Chọn 4–6 từ khóa hoặc cụm diễn đạt tiếng Anh đắt giá kèm `meaningVi` và `quote` (trích nguyên văn câu từ `book/chapters/*.txt`).
 5. **Tương tức (`links`)**: Xác định khái niệm mới nối với những hạt nào đã có trong `data/concepts.js` (nêu rõ `labelVi`, `labelEn`, `reasonVi`).
 
 ### Bước 3: Cập nhật `data/concepts.js`
