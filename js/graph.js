@@ -46,6 +46,7 @@
     this.ty = 0;
 
     // Interaction state
+    this.activePointerId = null;
     this.draggingNode = null;
     this.isPanning = false;
     this.pointerMoved = false;
@@ -213,11 +214,13 @@
       g.appendChild(titleVi);
       g.appendChild(titleEn);
 
-      g.addEventListener("mouseenter", function () {
+      g.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "touch") return;
         self.hoveredNodeId = node.id;
         self._updateHighlights();
       });
-      g.addEventListener("mouseleave", function () {
+      g.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "touch") return;
         if (self.hoveredNodeId === node.id) {
           self.hoveredNodeId = null;
           self._updateHighlights();
@@ -408,58 +411,52 @@
     });
   };
 
-  KnowledgeGraph.prototype._getPointerPos = function (e) {
-    if (e.touches && e.touches.length > 0) {
-      return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }
-    return { x: e.clientX, y: e.clientY };
-  };
-
   KnowledgeGraph.prototype._attachNodeDrag = function (g, node) {
     var self = this;
 
-    function onStart(e) {
-      if (e.button !== undefined && e.button !== 0) return;
+    g.addEventListener("pointerdown", function (e) {
+      if (!e.isPrimary || e.button !== 0 || self.activePointerId !== null) return;
       e.stopPropagation();
-      var pos = self._getPointerPos(e);
+      g.setPointerCapture(e.pointerId);
+      self.activePointerId = e.pointerId;
       self.draggingNode = node;
       self.pointerMoved = false;
-      self.startX = pos.x;
-      self.startY = pos.y;
+      self.startX = e.clientX;
+      self.startY = e.clientY;
       self.nodeStartX = node.x;
       self.nodeStartY = node.y;
-      g.classList.add("is-dragging");
-    }
-
-    g.addEventListener("mousedown", onStart);
-    g.addEventListener("touchstart", onStart, { passive: true });
+    });
   };
 
   KnowledgeGraph.prototype._bindEvents = function () {
     var self = this;
 
     function onSvgStart(e) {
+      if (!e.isPrimary || e.button !== 0 || self.activePointerId !== null) return;
       if (e.target !== self.svg && e.target.id !== "graph-viewport") {
         // Allow panning when clicking empty background
         if (e.target.closest && e.target.closest(".graph-node")) return;
       }
-      var pos = self._getPointerPos(e);
+      self.activePointerId = e.pointerId;
       self.isPanning = true;
       self.pointerMoved = false;
-      self.startX = pos.x;
-      self.startY = pos.y;
+      self.startX = e.clientX;
+      self.startY = e.clientY;
       self.panStartTx = self.tx;
       self.panStartTy = self.ty;
       self.svg.classList.add("is-panning");
     }
 
     function onMove(e) {
-      if (!self.draggingNode && !self.isPanning) return;
-      var pos = self._getPointerPos(e);
-      var dx = pos.x - self.startX;
-      var dy = pos.y - self.startY;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+      if (e.pointerId !== self.activePointerId) return;
+      var dx = e.clientX - self.startX;
+      var dy = e.clientY - self.startY;
+      var dragThreshold = e.pointerType === "touch" ? 10 : 4;
+      if (!self.pointerMoved) {
+        if (Math.abs(dx) <= dragThreshold && Math.abs(dy) <= dragThreshold) return;
         self.pointerMoved = true;
+        var nodeGroup = self.draggingNode && self.nodeElements[self.draggingNode.id];
+        if (nodeGroup) nodeGroup.classList.add("is-dragging");
       }
 
       if (self.draggingNode) {
@@ -473,33 +470,35 @@
       }
     }
 
-    function onEnd() {
+    function onEnd(e) {
+      if (e.pointerId !== self.activePointerId) return;
+      self.activePointerId = null;
+      var isTap = e.type === "pointerup" && !self.pointerMoved;
       if (self.draggingNode) {
         var node = self.draggingNode;
         var g = self.nodeElements[node.id];
         if (g) g.classList.remove("is-dragging");
         self.draggingNode = null;
 
-        if (!self.pointerMoved) {
+        if (isTap) {
           self.focusNode(node.id);
           self.onSelectNode(node.id);
         }
       } else if (self.isPanning) {
         self.isPanning = false;
         self.svg.classList.remove("is-panning");
-        if (!self.pointerMoved) {
+        if (isTap) {
           self.clearSelection();
           self.onClearSelection();
         }
       }
     }
 
-    this.svg.addEventListener("mousedown", onSvgStart);
-    this.svg.addEventListener("touchstart", onSvgStart, { passive: true });
-    global.addEventListener("mousemove", onMove);
-    global.addEventListener("touchmove", onMove, { passive: true });
-    global.addEventListener("mouseup", onEnd);
-    global.addEventListener("touchend", onEnd);
+    this.svg.addEventListener("pointerdown", onSvgStart);
+    global.addEventListener("pointermove", onMove);
+    global.addEventListener("pointerup", onEnd);
+    global.addEventListener("pointercancel", onEnd);
+    global.addEventListener("lostpointercapture", onEnd);
 
     this.svg.addEventListener(
       "wheel",

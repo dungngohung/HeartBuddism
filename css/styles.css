@@ -1267,12 +1267,15 @@ button {
 
   /* Bottom Sheet on Mobile */
   .concept-drawer {
+    position: fixed;
     top: auto;
     bottom: 0;
     left: 0;
     right: 0;
     width: 100%;
     height: 82vh;
+    height: 82dvh;
+    max-height: calc(100% - env(safe-area-inset-top));
     border-left: none;
     border-top: 1px solid var(--border-subtle);
     border-radius: 20px 20px 0 0;
@@ -1285,6 +1288,7 @@ button {
 
   .drawer-handle {
     display: block;
+    flex-shrink: 0;
     width: 44px;
     height: 4px;
     border-radius: 999px;
@@ -1292,8 +1296,19 @@ button {
     margin: 10px auto 2px;
   }
 
+  .drawer-header {
+    flex-shrink: 0;
+  }
+
+  #drawer-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+
   .drawer-body {
-    padding: 16px 18px 28px;
+    min-height: 0;
+    padding: 16px 18px calc(28px + env(safe-area-inset-bottom));
   }
 
   #study-view {
