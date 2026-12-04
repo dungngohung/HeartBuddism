@@ -7,7 +7,7 @@ window.KNOWLEDGE_DATA = {
     bookTitleVi: "Trái Tim Của Bụt",
     bookTitleEn: "The Heart of the Buddha's Teaching",
     author: "Thích Nhất Hạnh",
-    lastUpdated: "2026-12-03"
+    lastUpdated: "2026-12-04"
   },
   categories: [
     {
@@ -281,6 +281,67 @@ window.KNOWLEDGE_DATA = {
       explanationVi: [],
       englishCorner: [],
       personalNote: ""
+    },
+    {
+      id: "interdependent-co-arising",
+      status: "learned",
+      titleVi: "Duyên khởi",
+      titleEn: "Interdependent Co-Arising",
+      sanskritPali: "Pratītyasamutpāda / Paṭiccasamuppāda",
+      category: "giao-phap-cot-loi",
+      chapterRef: "Chapter 27: The Twelve Links of Interdependent Co-Arising (pp. 370–416)",
+      addedDate: "2026-12-04",
+      x: 0,
+      y: 355,
+      essenceVi:
+        "\"Cái này có vì cái kia có; cái này không vì cái kia không\" — mọi hiện tượng đều nương tựa vào vô số nhân duyên mà cùng sinh khởi và hoại diệt, không có tự ngã độc lập hay nguyên nhân đầu tiên.",
+      explanationVi: [
+        "Giáo lý **Duyên khởi** (*Interdependent Co-Arising* — tiếng Phạn: *pratītyasamutpāda*, nghĩa đen là \"nương tựa nhau mà cùng sinh khởi\") là nền tảng của toàn bộ sự học và hành trong đạo Bụt. Nếu chỉ gọi là \"nhân quả\" (*cause and effect*), ta dễ hiểu lầm nhân và quả là hai thực thể tách rời, một nhân đi trước sinh ra một quả đi sau. Trong cái nhìn Duyên khởi, **nhân và quả đồng thời tương tức**: **con gà nằm trong quả trứng và quả trứng nằm trong con gà**, không thể có một \"nguyên nhân đầu tiên\" (*first cause*) độc lập.",
+        "Bụt diễn đạt Duyên khởi bằng bài kệ kinh điển xuất hiện hàng trăm lần trong cả hai truyền thống Bắc truyền và Nam truyền: *\"Cái này có, vì cái kia có. Cái này không, vì cái kia không. Cái này sinh, vì cái kia sinh. Cái này diệt, vì cái kia diệt.\"* (*\"This is, because that is. This is not, because that is not. This comes to be, because that comes to be. This ceases to be, because that ceases to be.\"*) — và Sư Ông thêm một câu: *\"Cái này như thế này, vì cái kia như thế kia.\"* (*\"This is like this, because that is like that.\"*).",
+        "Trong kinh dùng hình ảnh **ba bó lau cắt rời** (*three cut reeds*) chỉ đứng vững được khi tựa vào nhau; nếu rút một bó ra, hai bó kia sẽ ngã. Cũng vậy, để có một **chiếc bàn**, ta cần gỗ, người thợ mộc, nắng, mưa, rừng cây, cha mẹ người thợ, bữa ăn sáng... Toàn thể vũ trụ đã hội tụ để làm nên chiếc bàn ấy: **\"Một chứa tất cả, và tất cả nằm trong một.\"** (*\"The one can be seen in the all, and the all can be seen in the one.\"*).",
+        "Sư Ông chỉ rõ sự nối tiếp xuyên suốt của giáo pháp: trong Phật giáo nguyên thủy ta gọi là **Duyên khởi** (*Interdependent Co-Arising*), sang Phật giáo Đại thừa ta dùng từ **Tương tức** (*Interbeing*) và **tương nhập** (*interpenetration*) — thuật ngữ khác nhau nhưng cùng một tuệ giác. Ngài **Long Thọ** (*Nāgārjuna*) cũng khẳng định mối liên hệ mật thiết giữa Duyên khởi và **Tánh Không** qua bài kệ: *\"Mọi pháp do duyên sinh, ta nói đó là Không.\"* Hiểu được **Vô thường** và **Vô ngã** là hiểu được Duyên khởi; thấy được Duyên khởi là thấy được Bụt.",
+        "Về **Thập Nhị Nhân Duyên** (*The Twelve Links* — gồm: Vô minh *avidyā*, Hành *saṃskāra*, Thức *vijñāna*, Danh sắc *nāmarūpa*, Lục nhập *six āyatanas*, Xúc *sparśa*, Thọ *vedanā*, Ái *tṛṣṇā*, Thủ *upādāna*, Hữu *bhava*, Sinh *jāti*, và Lão tử *jarāmaraṇa*), Bụt không bao giờ muốn ta hiểu đây là một đường thẳng một chiều từ quá khứ đến tương lai. Mỗi mắt xích đều chứa đựng cả 11 mắt xích còn lại và tác động qua lại hai chiều: như **cây và lá**, cây nuôi lá nhưng lá cũng quang hợp ánh nắng để nuôi lại cây — lá vừa là con, vừa là mẹ của cây."
+      ],
+      englishCorner: [
+        {
+          term: "Interdependent Co-Arising (pratītyasamutpāda)",
+          meaningVi: "Duyên khởi — mọi pháp nương tựa nhiều nhân duyên mà đồng thời sinh khởi, như gà và trứng",
+          quote:
+            "According to the teaching of Interdependent Co-Arising, cause and effect co-arise (samutpada) and everything is a result of multiple causes and conditions. The egg is in the chicken, and the chicken is in the egg."
+        },
+        {
+          term: "This is, because that is",
+          meaningVi: "Bài kệ Duyên khởi cốt lõi (khai sinh của vũ trụ quan Phật giáo)",
+          quote:
+            "\"This is, because that is. This is not, because that is not. This comes to be, because that comes to be. This ceases to be, because that ceases to be.\""
+        },
+        {
+          term: "Three cut reeds",
+          meaningVi: "Ẩn dụ ba bó lau nương tựa nhau mới đứng vững",
+          quote:
+            "\"Three cut reeds can stand only by leaning on one another. If you take one away, the other two will fall.\""
+        },
+        {
+          term: "Interbeing and interpenetration",
+          meaningVi: "Tương tức và tương nhập — cách diễn đạt Duyên khởi trong Phật giáo Đại thừa",
+          quote:
+            "In early Buddhism, we speak of Interdependent Co-Arising. In later Buddhism, we use the words interbeing and interpenetration. The terminology is different, but the meaning is the same."
+        },
+        {
+          term: "Arise interdependently / Empty",
+          meaningVi: "Bài kệ của ngài Long Thọ nối Duyên khởi với Tánh Không",
+          quote:
+            "All phenomena that arise interdependently, I say that they are empty."
+        },
+        {
+          term: "The Twelve Links inter-are",
+          meaningVi: "Thập Nhị Nhân Duyên tương tức hai chiều, không phải chuỗi tuyến tính một chiều",
+          quote:
+            "Each link in the chain of Interdependent Co-Arising is both a cause and an effect of all the other links in the chain. The Twelve Links inter-are."
+        }
+      ],
+      personalNote:
+        "Khi một cảm xúc khó chịu hay một vấn đề nảy sinh hôm nay, mình có đang truy tìm một 'thủ phạm duy nhất' (first cause), hay biết dừng lại nhìn sâu vào mạng lưới nhân duyên đang nuôi dưỡng nó — và nhận ra mình có thể chuyển hóa ngay từ mắt xích hiện tại?"
     }
   ],
   links: [
@@ -364,6 +425,42 @@ window.KNOWLEDGE_DATA = {
       labelEn: "grounds the standards of",
       reasonVi:
         "Tam Pháp Ấn (Vô thường, Vô ngã, Niết-bàn) là bản chất tối hậu để người học áp dụng Tứ tất đàn mà không rơi vào giáo điều."
+    },
+    {
+      id: "link-co-arising-interbeing",
+      source: "interdependent-co-arising",
+      target: "interbeing",
+      labelVi: "chuyển hóa thành ngôn ngữ",
+      labelEn: "evolves into the term",
+      reasonVi:
+        "Trong Phật giáo nguyên thủy, Bụt gọi là Duyên khởi (Interdependent Co-Arising); sang Phật giáo Đại thừa, ý nghĩa ấy được diễn đạt bằng Tương tức (Interbeing) và tương nhập — tuy khác thuật ngữ nhưng cùng một tuệ giác."
+    },
+    {
+      id: "link-co-arising-emptiness",
+      source: "interdependent-co-arising",
+      target: "emptiness",
+      labelVi: "được ngài Long Thọ đồng nhất với",
+      labelEn: "equated by Nagarjuna with",
+      reasonVi:
+        "Trong bài kệ nổi tiếng, Bồ-tát Long Thọ khẳng định: mọi pháp do duyên sinh (Duyên khởi) thì bản chất đều là Tánh Không — không có tự ngã tách rời."
+    },
+    {
+      id: "link-co-arising-four-noble-truths",
+      source: "interdependent-co-arising",
+      target: "four-noble-truths",
+      labelVi: "soi sáng cội nguồn khổ đau trong",
+      labelEn: "illuminates roots of suffering in",
+      reasonVi:
+        "Bụt thường bắt đầu Thập Nhị Nhân Duyên từ lão tử và khổ đau để người thực tập truy tìm gốc rễ vô minh, gắn kết mật thiết với con đường chuyển hóa khổ đau của Tứ Diệu Đế."
+    },
+    {
+      id: "link-co-arising-three-dharma-seals",
+      source: "interdependent-co-arising",
+      target: "three-dharma-seals",
+      labelVi: "bao hàm vô thường, vô ngã của",
+      labelEn: "entails impermanence & nonself of",
+      reasonVi:
+        "Sư Ông chỉ rõ giáo lý Vô thường và Vô ngã nằm sẵn trong Duyên khởi: mọi pháp nương nhau sinh diệt nên không có gì bất biến hay tồn tại độc lập."
     }
   ]
 };
