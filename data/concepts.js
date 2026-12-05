@@ -7,7 +7,7 @@ window.KNOWLEDGE_DATA = {
     bookTitleVi: "Trái Tim Của Bụt",
     bookTitleEn: "The Heart of the Buddha's Teaching",
     author: "Thích Nhất Hạnh",
-    lastUpdated: "2026-12-04"
+    lastUpdated: "2026-12-05"
   },
   categories: [
     {
@@ -342,6 +342,78 @@ window.KNOWLEDGE_DATA = {
       ],
       personalNote:
         "Khi một cảm xúc khó chịu hay một vấn đề nảy sinh hôm nay, mình có đang truy tìm một 'thủ phạm duy nhất' (first cause), hay biết dừng lại nhìn sâu vào mạng lưới nhân duyên đang nuôi dưỡng nó — và nhận ra mình có thể chuyển hóa ngay từ mắt xích hiện tại?"
+    },
+    {
+      id: "habit-energy",
+      status: "learned",
+      titleVi: "Tập khí",
+      titleEn: "Habit Energy",
+      sanskritPali: "Vāsanā",
+      category: "giao-phap-cot-loi",
+      chapterRef: "Chapter 6 (pp. 54–56), Chapter 10 (pp. 112–113), Chapter 11 (pp. 120–121), Chapter 24 (pp. 321–322)",
+      addedDate: "2026-12-05",
+      x: 270,
+      y: 350,
+      essenceVi:
+        "Năng lượng thói quen (vāsanā) tích tập từ quá khứ và nhiều thế hệ thường mạnh hơn ý chí, đẩy ta chạy theo phản ứng vô thức; thực tập dừng lại (chỉ), nhận diện và mỉm cười chào tập khí bằng Chánh niệm sẽ làm nó mất dần sức mạnh để chuyển hóa.",
+      explanationVi: [
+        "Trong Chương 6 (*Stopping, Calming, Resting, Healing*), Sư Ông kể câu chuyện thiền môn về **người cưỡi con ngựa phi nước đại**: khi người đứng bên đường hỏi *\"Đi đâu vậy?\"*, người trên lưng ngựa đáp *\"Tôi không biết! Hỏi con ngựa ấy!\"*. Con ngựa chính là **tập khí** (*habit energy — vashana*) đang kéo ta đi trong vô thức. Nhiều khi tập khí mạnh hơn cả ý chí (*volition*): ta nói và làm những điều mình không muốn rồi ân hận, tự hứa không lặp lại nhưng vẫn tái diễn vì bị tập khí thúc đẩy.",
+        "Để giành lại tự do từ con ngựa tập khí và bóng tối của sự quên lãng (*forgetfulness*), ta cần phép thực tập **dừng lại** (*shamatha*) qua hơi thở và bước chân chánh niệm. Mỗi khi tập khí biểu hiện — kể cả năng lượng muốn chạy trốn khỏi hiện tại thay vì ngồi vững trên **hoa sen** (*Chapter 24*) — ta chỉ cần thắp sáng Chánh niệm và mỉm cười nhận diện: *\"Chào tập khí của tôi, tôi biết bạn đang có mặt đó!\"* (*\"Hello, my habit energy, I know you are there!\"*). Như Bụt từng nói với Ma vương (*Mara*): *\"Ta biết ngươi rồi, bạn cũ à\"*, ngay giây phút được nhận diện không phán xét, tập khí liền mất đi phần lớn sức mạnh.",
+        "Trong Chương 10 (*Right Thinking*), Sư Ông chỉ rõ cách ta hành xử tùy thuộc vào cách ta tư duy, và cách tư duy lại tùy thuộc vào tập khí truyền thừa. Ví dụ như **chứng nghiện làm việc** (*workaholism*): tổ tiên xưa có thể phải lao động gần như suốt ngày để có miếng ăn, và năng lượng ấy truyền sang ta thành thói quen cưỡng bách, không còn thời gian thở, ngắm hoa anh đào hay uống trà trong chánh niệm. Khi biết gọi *\"Hello, habit energy\"*, chấp nhận và **làm bạn tốt** (*make good friends*) với những khuôn mẫu cũ mà không tự trách móc, chúng sẽ mất dần quyền lực trói buộc ta.",
+        "Trong Chương 11 (*Right Mindfulness*), Sư Ông nhắc rằng chuyển hóa một tập khí (như thói quen hút thuốc) không thể diễn ra chỉ sau một đêm, vì ban đầu tập khí còn mạnh hơn Chánh niệm. Ta chỉ cần biết rõ mình đang hút thuốc khi đang hút thuốc, nhìn sâu tác hại lên thân tâm và gia đình, đồng thời nương tựa vào năng lượng tập thể của **Tăng thân** (*Sangha* — như một người bạn đến Làng Mai đã bỏ được thuốc lá ngay ngày đầu tiên nhờ không khí cả hội chúng không ai hút). Khi chuyển hóa được một tập khí, ta chặn đứng được **bánh xe luân hồi** (*the wheel of samsara*) đã quay qua nhiều đời."
+      ],
+      englishCorner: [
+        {
+          term: "The horse is our habit energy",
+          meaningVi: "Ẩn dụ con ngựa phi nước đại — tập khí kéo ta đi khiến ta bất lực không dừng lại được",
+          quote:
+            "We are riding a horse, we don't know where we are going, and we can't stop. The horse is our habit energy pulling us along, and we are powerless."
+        },
+        {
+          term: "Stronger than our volition",
+          meaningVi: "Tập khí (vashana) thường mạnh hơn ý chí, đẩy ta làm điều không muốn rồi hối tiếc",
+          quote:
+            "But our habit energies are often stronger than our volition. We say and do things we don't want to and afterwards we regret it."
+        },
+        {
+          term: "Hello, my habit energy, I know you are there!",
+          meaningVi: "Câu thực tập nhận diện và mỉm cười chào đón tập khí bằng năng lượng Chánh niệm",
+          quote:
+            "With mindfulness, we have the capacity to recognize the habit energy every time it manifests. \"Hello, my habit energy, I know you are there!\" If we just smile to it, it will lose much of its strength."
+        },
+        {
+          term: "Make good friends with our habitual patterns",
+          meaningVi: "Làm bạn tốt với những khuôn mẫu thói quen trong tư duy và hành động, không tự trách",
+          quote:
+            "When we recognize this, we only need to say, \"Hello, habit energy,\" and make good friends with our habitual patterns of thinking and acting."
+        },
+        {
+          term: "Stop the wheel of samsara",
+          meaningVi: "Chuyển hóa tập khí là dừng lại vòng quay khổ đau và mê lầm của luân hồi",
+          quote:
+            "It can take years to transform a habit energy, but when we do, we stop the wheel of samsara, the vicious cycle of suffering and confusion that has gone on for so many lifetimes."
+        }
+      ],
+      personalNote:
+        "Hôm nay, có khoảnh khắc nào 'con ngựa tập khí' (vội vã, lo âu, cáu giận, hay lướt vô thức) đang kéo mình chạy đi? Mình có thể dừng lại một hơi thở, mỉm cười và nói: 'Chào tập khí của tôi, tôi biết bạn đang có mặt đó' không?"
+    },
+    {
+      id: "right-mindfulness",
+      status: "seed",
+      titleVi: "Chánh niệm",
+      titleEn: "Right Mindfulness",
+      sanskritPali: "Samyak-smṛti / Sammā-sati",
+      category: "giao-phap-cot-loi",
+      chapterRef: "Chapter 11: Right Mindfulness (pp. 117–154)",
+      addedDate: "2026-12-05",
+      x: 430,
+      y: 175,
+      seedTeaserVi:
+        "Nền tảng của Bát Chánh Đạo và Bảy phép lạ của sự tỉnh thức — nguồn năng lượng giúp ta nhận diện, ôm ấp và chuyển hóa tập khí.",
+      essenceVi: "Năng lượng biết rõ những gì đang xảy ra trong giây phút hiện tại, mang lại sự thấu hiểu, chấp nhận và chuyển hóa.",
+      explanationVi: [],
+      englishCorner: [],
+      personalNote: ""
     }
   ],
   links: [
@@ -461,6 +533,42 @@ window.KNOWLEDGE_DATA = {
       labelEn: "entails impermanence & nonself of",
       reasonVi:
         "Sư Ông chỉ rõ giáo lý Vô thường và Vô ngã nằm sẵn trong Duyên khởi: mọi pháp nương nhau sinh diệt nên không có gì bất biến hay tồn tại độc lập."
+    },
+    {
+      id: "link-right-mindfulness-habit-energy",
+      source: "right-mindfulness",
+      target: "habit-energy",
+      labelVi: "nhận diện và chuyển hóa",
+      labelEn: "recognizes and transforms",
+      reasonVi:
+        "Chánh niệm là nguồn năng lượng giúp ta dừng lại, mỉm cười gọi tên 'Chào tập khí của tôi' và dần chuyển hóa sức đẩy vô thức của nó."
+    },
+    {
+      id: "link-habit-energy-four-noble-truths",
+      source: "habit-energy",
+      target: "four-noble-truths",
+      labelVi: "nuôi dưỡng khổ đau cần chữa lành trong",
+      labelEn: "fuels suffering addressed by",
+      reasonVi:
+        "Tập khí khiến ta lặp lại những lời nói và hành động gây khổ dù ý chí không muốn; Tứ Diệu Đế gọi tên cội nguồn ấy và mở ra con đường thực tập chuyển hóa."
+    },
+    {
+      id: "link-habit-energy-co-arising",
+      source: "habit-energy",
+      target: "interdependent-co-arising",
+      labelVi: "vận hành theo nhân duyên và vòng quay",
+      labelEn: "operates within the cycle of",
+      reasonVi:
+        "Tập khí tích tụ qua nhiều thế hệ (như thói quen lao động từ tổ tiên) và duy trì bánh xe luân hồi; chuyển hóa tập khí chính là chuyển hóa mắt xích nhân duyên ngay trong hiện tại."
+    },
+    {
+      id: "link-interbeing-habit-energy",
+      source: "interbeing",
+      target: "habit-energy",
+      labelVi: "giúp chuyển hóa nhờ Tăng thân",
+      labelEn: "helps transform via Sangha",
+      reasonVi:
+        "Tập khí không chỉ của riêng một cá nhân mà mang dấu ấn tổ tiên và xã hội; nhờ năng lượng tương tức của Tăng thân (Sangha), ta có thêm sức mạnh để dừng lại và chuyển hóa."
     }
   ]
 };
