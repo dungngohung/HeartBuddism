@@ -7,7 +7,7 @@ window.KNOWLEDGE_DATA = {
     bookTitleVi: "Trái Tim Của Bụt",
     bookTitleEn: "The Heart of the Buddha's Teaching",
     author: "Thích Nhất Hạnh",
-    lastUpdated: "2026-12-05"
+    lastUpdated: "2026-12-08"
   },
   categories: [
     {
@@ -398,6 +398,60 @@ window.KNOWLEDGE_DATA = {
         "Hôm nay, có khoảnh khắc nào 'con ngựa tập khí' (vội vã, lo âu, cáu giận, hay lướt vô thức) đang kéo mình chạy đi? Mình có thể dừng lại một hơi thở, mỉm cười và nói: 'Chào tập khí của tôi, tôi biết bạn đang có mặt đó' không?"
     },
     {
+      id: "two-relevances",
+      status: "learned",
+      titleVi: "Nhị khế",
+      titleEn: "The Two Relevances",
+      sanskritPali: "",
+      category: "nhap-mon-nhan-thuc",
+      chapterRef: "Chapter 18: The Three Dharma Seals (pp. 239–241, 246)",
+      addedDate: "2026-12-08",
+      x: 410,
+      y: -20,
+      essenceVi:
+        "Hai tiêu chuẩn đánh giá một lời dạy có thật sự là Chánh pháp hay không: Khế lý (Relevance to the Essence — phù hợp với Tam Pháp Ấn: Vô thường, Vô ngã, Niết-bàn) và Khế cơ (Relevance to the Circumstance — phù hợp với hoàn cảnh, tâm lý và trình độ người nghe).",
+      explanationVi: [
+        "Trong Chương 18, bên cạnh **Tam Pháp Ấn**, Sư Ông giới thiệu **Nhị khế** (*The Two Relevances*) cùng với **Tứ tất đàn** và **Bốn điều y cứ** như những tiêu chuẩn giúp ta đọc hiểu kinh điển và nhận biết một lời giảng có phản ánh đúng tinh thần Chánh pháp hay không.",
+        "1. **Khế lý (*Relevance to the Essence*)**: \"Lý\" hay bản chất cốt lõi (*essence*) chính là **Tam Pháp Ấn**. Bất kỳ ai chia sẻ giáo pháp, điều họ nói phải phù hợp (*in accord*) với lời Bụt dạy về **vô thường** (*impermanence*), **vô ngã** (*nonself*) và **Niết-bàn** (*nirvana*). Khi thấu hiểu sâu sắc Tam Pháp Ấn, ta sẽ đem được tinh thần ấy vào mọi tình huống của đời sống hằng ngày.",
+        "2. **Khế cơ (*Relevance to the Circumstance*)**: Lời dạy phải phù hợp với hoàn cảnh (*situation*) và tâm lý (*mentality*) của người đang lắng nghe. Nếu không phù hợp, đó không phải là Chánh pháp đích thực — ngay cả khi nghe qua rất giống lời Phật. Sư Ông dùng hình ảnh **chiếc máy cassette** (*tape player*): nếu người giảng chỉ lặp lại máy móc lời Bụt như ấn nút bật băng cassette, thì đó không phải là khế cơ. Ta cần tự hỏi: *Mình đang nói với ai? Cuộc đời họ đang ở giai đoạn nào? Niềm tin, nỗi lo và tâm nguyện của họ là gì?* Quán chiếu sâu như vậy sẽ đưa tình thương và lòng từ bi vào từng lời nói, bởi **không thể kê đúng toa thuốc nếu không biết rõ căn bệnh của người bệnh**.",
+        "Trong các buổi pháp đàm, mỗi lời nói ra đều nên vừa **khế lý** vừa **khế cơ**: nói đúng tinh thần vô thường, vô ngã, Niết-bàn, đồng thời nói thẳng với những người đang có mặt dựa trên kinh nghiệm, hiểu biết và tuệ giác của họ. Có những điều ta thấy quan trọng nhưng chưa thể nói với hội chúng lúc ấy; vì vậy **Nhị khế** đòi hỏi sự **thiện xảo, bao dung và ân cần** (*skillfulness, tolerance, and care*)."
+      ],
+      englishCorner: [
+        {
+          term: "The Two Relevances",
+          meaningVi: "Nhị khế — hai tiêu chuẩn giúp định hướng kinh điển và nhận diện Chánh pháp",
+          quote:
+            "There are other criteria that can help us navigate the sutras and determine whether a teaching represents a correct understanding of the Dharma. These include the Two Relevances, the Four Standards of Truth, and the Four Reliances."
+        },
+        {
+          term: "Relevance to the Essence",
+          meaningVi: "Khế lý — lời dạy phải phù hợp với cốt lõi Tam Pháp Ấn (Vô thường, Vô ngã, Niết-bàn)",
+          quote:
+            "The first of the Two Relevances is \"Relevance to the Essence.\" The essence is the Three Dharma Seals. If someone teaches the Dharma, what he or she says must be in accord with the Buddha's teachings on impermanence, nonself, and nirvana."
+        },
+        {
+          term: "Relevance to the Circumstance",
+          meaningVi: "Khế cơ — lời dạy phải thích ứng với hoàn cảnh và tâm lý của người nghe",
+          quote:
+            "The Second Relevance is \"Relevance to the Circumstance.\" When someone shares the Dharma, what she says must fit the situation and the mentality of those she is addressing so that the teaching is appropriate. If it is not appropriate, it is not the true Dharma, even if it sounds like the Dharma."
+        },
+        {
+          term: "Like a tape player",
+          meaningVi: "Ẩn dụ máy cassette — tránh lặp lại lời Bụt một cách máy móc, thiếu quán chiếu hoàn cảnh",
+          quote:
+            "If she acts like a tape player and just pops in a cassette, that is not speaking in accord with the Relevance to the Circumstance."
+        },
+        {
+          term: "Know the patient's illness",
+          meaningVi: "Ẩn dụ thầy thuốc — phải hiểu rõ nỗi khổ và căn bệnh của người nghe mới trao đúng thuốc",
+          quote:
+            "One cannot offer the right medicine without knowing the patient's illness."
+        }
+      ],
+      personalNote:
+        "Khi chia sẻ một lời khuyên hay điều mình tâm đắc với người thân hôm nay, mình đang nói theo thói quen như 'bật băng cassette', hay đã lắng nghe để lời nói vừa khế lý (vô thường, vô ngã) vừa khế cơ (đúng hoàn cảnh và nỗi niềm của họ)?"
+    },
+    {
       id: "right-mindfulness",
       status: "seed",
       titleVi: "Chánh niệm",
@@ -569,6 +623,24 @@ window.KNOWLEDGE_DATA = {
       labelEn: "helps transform via Sangha",
       reasonVi:
         "Tập khí không chỉ của riêng một cá nhân mà mang dấu ấn tổ tiên và xã hội; nhờ năng lượng tương tức của Tăng thân (Sangha), ta có thêm sức mạnh để dừng lại và chuyển hóa."
+    },
+    {
+      id: "link-three-dharma-seals-two-relevances",
+      source: "three-dharma-seals",
+      target: "two-relevances",
+      labelVi: "là cốt lõi (khế lý) của",
+      labelEn: "is the essence of",
+      reasonVi:
+        "Tiêu chuẩn thứ nhất trong Nhị khế — Khế lý (Relevance to the Essence) — lấy chính Tam Pháp Ấn (Vô thường, Vô ngã, Niết-bàn) làm thước đo chân chính cho mọi lời giảng."
+    },
+    {
+      id: "link-two-relevances-four-standards",
+      source: "two-relevances",
+      target: "four-standards-of-truth",
+      labelVi: "cụ thể hóa khế cơ qua",
+      labelEn: "specifies circumstance via",
+      reasonVi:
+        "Sau Nhị khế, Sư Ông trình bày Tứ tất đàn (Thế gian, Cá nhân, Đối trị, Đệ nhất nghĩa) để cụ thể hóa cách vận dụng lời dạy khế hợp với từng hoàn cảnh và căn bệnh của người nghe."
     }
   ]
 };
